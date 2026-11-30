@@ -120,7 +120,25 @@ def read_token(token: str, kind: str) -> str:
 
 @app.get('/')
 def index():
+    if 'index.html' in ASSETS:
+        return HTMLResponse(ASSETS['index.html'])
     return FileResponse(ROOT / 'frontend' / 'index.html')
+
+@app.get('/static/{filename:path}')
+def static_assets(filename: str):
+    if filename in ASSETS:
+        mime = (
+            'text/css' if filename.endswith('.css') else
+            'application/javascript' if filename.endswith('.js') else
+            'image/svg+xml' if filename.endswith('.svg') else
+            'text/plain'
+        )
+        return Response(content=ASSETS[filename], media_type=mime)
+    file_path = ROOT / 'frontend' / filename
+    if file_path.exists():
+        return FileResponse(file_path)
+    raise HTTPException(404, 'Not found')
+
 
 @app.get('/health')
 def health():
