@@ -26,7 +26,10 @@ from pydantic import BaseModel, Field
 from starlette.background import BackgroundTask
 
 _here = Path(__file__).resolve().parent
-ROOT = _here if (_here / 'frontend').exists() else _here.parent
+ROOT = next(
+    (p for p in [_here, _here.parent, Path('/var/task'), Path.cwd()] if (p / 'frontend').exists()),
+    _here.parent
+)
 
 # A fresh Vercel build generates one secret shared by every instance of that build.
 # APP_SECRET is preferred when supplied; local development can use a process key.
