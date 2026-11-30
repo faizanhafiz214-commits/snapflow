@@ -46,7 +46,16 @@ VIDEO_RE = re.compile(r'^/@[\w.\-]+/video/(\d{15,25})/?$', re.ASCII)
 SHORT_RE = re.compile(r'^/[A-Za-z0-9]+/?$')
 UA = 'Mozilla/5.0 (compatible; SnapFlow/1.0)'
 app = FastAPI(title='SnapFlow', docs_url=None, redoc_url=None)
-app.mount('/static', StaticFiles(directory=ROOT / 'frontend', check_dir=False), name='static')
+from fastapi.responses import HTMLResponse, Response
+
+try:
+    from embedded_frontend import ASSETS
+except ImportError:
+    try:
+        from backend.embedded_frontend import ASSETS
+    except ImportError:
+        ASSETS = {}
+
 
 
 class VideoRequest(BaseModel):
