@@ -1,0 +1,8 @@
+# Vercel deployment
+
+1. Push this folder to a GitHub repository. In Vercel, import the repository, select the FastAPI framework preset if prompted, and deploy with the included configuration.
+2. The build creates a random, per-deployment signing key (`backend/generated_secret.py`, ignored by Git). All instances of that deployment must share it; links expire after 20 minutes or a new deployment. To use your own stable key, set a long random `APP_SECRET` in the Vercel environment and redeploy. Never commit a secret.
+3. Open the resulting Vercel URL and test a public TikTok video, MP4, and MP3 in a browser. Vercel's IPs can be blocked by TikTok. No service can guarantee HD or unwatermarked sources for every video. The provided configuration is not proof of a successful deployment.
+4. The Vercel build installs `imageio-ffmpeg` to supply FFmpeg. Files are prepared in `/tmp` and returned as streaming responses. Processing time, temporary storage, usage quotas, and the configured 60-second function duration still apply (long jobs may time out; a claimed Hobby project with Fluid compute can be configured for a longer duration if supported). Vercel's free Hobby plan has its own eligibility and usage limits. Public production use also requires rate limits, quotas and egress controls. Do not rely on the in-process concurrency limit as a global rate limiter across serverless instances.
+
+Local setup: use the root requirements file (`pip install -r requirements.txt`) and run `uvicorn backend.main:app --reload`. System FFmpeg is preferred where available. For production, use only public videos you have permission to download.
