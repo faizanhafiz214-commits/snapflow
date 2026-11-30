@@ -53,3 +53,8 @@ def test_expired_token(monkeypatch):
     token = app.issue_token(URL, 'video')
     monkeypatch.setattr(app.time, 'time', lambda: now + app.TTL + 10)
     assert client.get('/api/download/video', params={'token':token}).status_code == 400
+
+def test_static_cannot_read_outside_frontend():
+    response = client.get('/static/%2e%2e%2fbackend%2fmain.py')
+    assert response.status_code == 404
+    assert client.get('/static/favicon.svg').status_code == 200

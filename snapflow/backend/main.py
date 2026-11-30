@@ -134,8 +134,9 @@ def static_assets(filename: str):
             'text/plain'
         )
         return Response(content=ASSETS[filename], media_type=mime)
-    file_path = ROOT / 'frontend' / filename
-    if file_path.exists():
+    frontend_root = (ROOT / 'frontend').resolve()
+    file_path = (frontend_root / filename).resolve()
+    if file_path.is_relative_to(frontend_root) and file_path.is_file():
         return FileResponse(file_path)
     raise HTTPException(404, 'Not found')
 
