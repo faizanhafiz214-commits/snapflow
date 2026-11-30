@@ -25,7 +25,9 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.background import BackgroundTask
 
-ROOT = Path(__file__).resolve().parent.parent
+_here = Path(__file__).resolve().parent
+ROOT = _here if (_here / 'frontend').exists() else _here.parent
+
 # A fresh Vercel build generates one secret shared by every instance of that build.
 # APP_SECRET is preferred when supplied; local development can use a process key.
 try:
