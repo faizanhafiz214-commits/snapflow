@@ -1,9 +1,10 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "$schema": "https://vercel.sh",
   "buildCommand": "python3 build.py",
   "functions": {
-    "app.py": {
+    "**/*.py": {
       "maxDuration": 60,
+      "includeFiles": "frontend/**",
       "excludeFiles": "{tests/**,Dockerfile,render.yaml}"
     }
   }
